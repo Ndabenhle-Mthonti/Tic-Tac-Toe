@@ -1,0 +1,155 @@
+/* Page layout — center everything with flexbox */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+}
+
+.app__title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+/* Scoreboard beside the game on wider screens, stacked on mobile */
+.app__layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Status text — normal turn indicator */
+.status {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* Winner / draw message — bigger and a different color */
+.status--result {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+/* Scoreboard panel */
+.scoreboard {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  min-width: 140px;
+}
+
+.scoreboard__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.scoreboard p {
+  margin: 0.25rem 0;
+}
+
+/* 3x3 grid — squares shrink on small screens via clamp() */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: min(90vw, 320px);
+}
+
+.square {
+  aspect-ratio: 1;
+  width: 100%;
+  font-size: clamp(2rem, 10vw, 3rem);
+  font-weight: bold;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  padding: 0;
+  transition: background 0.15s ease, border-color 0.15s ease,
+    transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Playable empty squares — pointer cursor and hover highlight */
+.square--available {
+  cursor: pointer;
+}
+
+.square--available:hover {
+  background: #dbeafe;
+  border-color: #2563eb;
+  transform: scale(1.04);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.square--available:active {
+  transform: scale(0.98);
+}
+
+/* Empty but not playable (game over or computer's turn) */
+.square--unavailable {
+  cursor: default;
+}
+
+/* Filled squares — no hover effect */
+.square--filled {
+  cursor: default;
+  color: #1a1a1a;
+}
+
+.square--filled:disabled {
+  opacity: 1;
+}
+
+/* Vs-computer checkbox */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Action buttons */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+}
+
+.btn--secondary {
+  background: #6b7280;
+}
+
+.btn--secondary:hover {
+  background: #4b5563;
+}
